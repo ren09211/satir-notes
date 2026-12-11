@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的薩提爾筆記｜每天 5 分鐘的對話練習</title>
+<meta name="description" content="跟著三位主角的故事，練習薩提爾的冰山、應對姿態與一致性表達。">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<main>
+  <section class="wrap hero">
+    <div>
+      <p class="pill pill-sage" style="margin-bottom:12px">每天 5 分鐘的對話練習</p>
+      <h1>今天，想好好說<br>一句心裡話嗎？</h1>
+      <p class="lead">跟著三位主角的故事，練習薩提爾的冰山、應對姿態與一致性表達。先看別人的故事，再慢慢看見自己。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/practice/weather" id="startBtn">開始第一個練習</a>
+        <a class="btn btn-ghost" href="/map.html">先看工具地圖</a>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:center">
+      <svg viewBox="0 0 460 400" style="width:100%;max-width:460px;height:auto" role="img" aria-label="水彩冰山插畫：水面上是行為，水面下是感受、期待與渴望">
+        <defs>
+          <filter id="wcHero"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="16"/><feGaussianBlur stdDeviation="0.8"/></filter>
+          <filter id="wcSoft"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="10"/></filter>
+        </defs>
+        <circle cx="370" cy="70" r="40" fill="#F6CFA8" opacity="0.8" filter="url(#wcSoft)"/>
+        <rect x="10" y="150" width="440" height="240" rx="40" fill="#D7E6F1" opacity="0.7" filter="url(#wcHero)"/>
+        <path d="M170 150 L230 50 L290 150 Z" fill="#FFFFFF" stroke="#9DBBD4" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M120 150 L340 150 L300 260 L250 350 L190 330 L140 240 Z" fill="#A9C6DE" opacity="0.85" filter="url(#wcHero)"/>
+        <path d="M160 200 L310 200 L285 270 L240 330 L200 315 L170 255 Z" fill="#7FA7C9" opacity="0.7" filter="url(#wcHero)"/>
+        <path d="M195 255 L275 255 L250 310 L215 300 Z" fill="#F0B98F" opacity="0.85" filter="url(#wcSoft)"/>
+        <path d="M20 150 Q60 140 100 150 T180 150 T260 150 T340 150 T440 150" fill="none" stroke="#6E93B5" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="230" y="125" text-anchor="middle" font-size="15" fill="#4A3B32" font-family="LXGW WenKai TC, serif">行為</text>
+        <text x="230" y="185" text-anchor="middle" font-size="15" fill="#2F4A63" font-family="LXGW WenKai TC, serif">感受・觀點</text>
+        <text x="230" y="235" text-anchor="middle" font-size="15" fill="#FFFFFF" font-family="LXGW WenKai TC, serif">期待</text>
+        <text x="233" y="285" text-anchor="middle" font-size="15" fill="#5A2E14" font-family="LXGW WenKai TC, serif">渴望</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="tint section">
+    <div class="wrap">
+      <h2>選一條路，跟一位主角一起練習</h2>
+      <p class="muted">每個練習的故事和例子，都會換成這位主角的情境。之後隨時可以切換，紀錄都會留著。</p>
+      <div class="grid" id="personas"></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>五個小練習，由內而外</h2>
+    <p class="muted">每個練習都是：看示範 → 換你試 → 知道為什麼。不打分數，可以留白。</p>
+    <div class="grid-sm" id="practiceGrid"></div>
+    <p class="small" style="margin-top:20px">其他工具（溫度計、五種自由、百寶箱……）會陸續推出，可在<a href="/map.html">工具地圖</a>查看。</p>
+  </section>
+</main>
+<script src="/assets/app.js"></script>
+<script src="/assets/practices.js"></script>
+<script>
+Site.init('home');
+const QUOTES = {
+  parent: '「孩子說他不想上學，我一開口就變成講道理……」',
+  teacher: '「學生上課滑手機，我還沒想清楚就先罵出口了。」',
+  adult: '「主管當眾否定我的提案，我只會點頭說好。」',
+};
+function renderPersonas() {
+  const cur = Site.track();
+  document.getElementById('personas').innerHTML = Object.values(Site.TRACKS).map((t) => `
+    <article class="card persona${cur === t.id ? ' is-current' : ''}">
+      <div class="persona-head">${Site.avatar(t.id, 72)}<div><p class="persona-name">${t.name}</p><p class="persona-role" style="color:${t.text}">${t.line}・${t.role}</p></div></div>
+      <p class="quote" style="background:${t.soft}">${QUOTES[t.id]}</p>
+      <button class="btn ${t.btn}" type="button" data-pick="${t.id}">${cur === t.id ? '目前的路徑・開始練習' : `跟${t.name}一起練習`}</button>
+    </article>`).join('');
+  document.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', async () => {
+    await Site.setTrack(b.dataset.pick);
+    location.href = '/practice/weather';
+  }));
+}
+renderPersonas();
+Site.me().then(() => setTimeout(renderPersonas, 300));
+document.getElementById('practiceGrid').innerHTML = PRACTICE_ORDER.map((id) => {
+  const p = PRACTICES[id];
+  return `<a class="card-line tool-card" href="/practice/${id}">
+    <span class="tool-icon" style="background:${p.iconBg}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${p.iconStroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p.iconPath}</svg></span>
+    <strong>${p.name}</strong><span class="small">${p.minutes} 分鐘・${p.tool}</span></a>`;
+}).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "satir-notes",
+  "version": "1.0.0",
+  "description": "我的薩提爾筆記",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "dev": "wrangler pages dev",
+    "deploy": "wrangler pages deploy",
+    "db:init": "wrangler d1 execute satir-notes --remote --file schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  },
+  "private": true
+}

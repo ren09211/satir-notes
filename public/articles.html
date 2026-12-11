@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文章｜我的薩提爾筆記</title>
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<main class="wrap" style="padding-bottom:48px">
+  <h1>概念文章</h1>
+  <p class="muted" style="max-width:640px">每篇約 3 到 5 分鐘，用一個小故事帶出一個薩提爾概念，讀完可以直接去練習。</p>
+  <div class="grid" id="list" style="margin-top:24px"></div>
+  <p class="small" style="margin-top:28px">技巧文與情境文會在下一階段陸續加入。</p>
+</main>
+<script src="/assets/app.js"></script>
+<script src="/assets/articles.js"></script>
+<script>
+Site.init('articles');
+document.getElementById('list').innerHTML = ARTICLES.map((a) => `
+  <a class="card tool-card" href="/article.html?a=${a.slug}" style="gap:10px">
+    <span class="pill pill-sky" style="align-self:flex-start">概念・${a.minutes} 分鐘</span>
+    <strong class="hand" style="font-size:22px;line-height:1.4">${Site.esc(a.title)}</strong>
+    <span class="muted" style="font-size:15px">${Site.esc(a.lead)}</span></a>`).join('');
+</script>
+</body>
+</html>

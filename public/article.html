@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文章｜我的薩提爾筆記</title>
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<main class="wrap"><article class="article" id="art"></article></main>
+<script src="/assets/app.js"></script>
+<script src="/assets/practices.js"></script>
+<script src="/assets/articles.js"></script>
+<script>
+Site.init('articles');
+const slug = new URLSearchParams(location.search).get('a');
+const i = ARTICLES.findIndex((x) => x.slug === slug);
+const el = document.getElementById('art');
+if (i < 0) {
+  el.innerHTML = '<h1>找不到這篇文章</h1><p><a href="/articles.html">回文章列表</a></p>';
+} else {
+  const a = ARTICLES[i];
+  const p = PRACTICES[a.practice];
+  const others = ARTICLES.filter((x) => x.slug !== a.slug).slice(0, 2);
+  document.title = `${a.title}｜我的薩提爾筆記`;
+  // 文章內文為本站自行撰寫的固定內容
+  el.innerHTML = `
+    <p class="small"><a href="/articles.html">文章</a>・概念・約 ${a.minutes} 分鐘</p>
+    <h1>${Site.esc(a.title)}</h1>
+    <p class="lead muted" style="font-size:19px">${Site.esc(a.lead)}</p>
+    <div class="body">${a.body}</div>
+    <div class="tryit"><p class="hand" style="font-size:21px">試試看：${Site.esc(p.name)}</p><p>${Site.esc(p.why.goal)}約 ${p.minutes} 分鐘。</p><a class="btn btn-sky" href="/practice/${p.id}">開始練習</a></div>
+    <h2 style="font-size:22px">延伸閱讀</h2><ul>${a.reading.map((r) => `<li>${Site.esc(r)}</li>`).join('')}</ul>
+    <h2 style="font-size:22px;margin-top:28px">也可以讀讀</h2>
+    <div class="grid">${others.map((o) => `<a class="card-line tool-card" href="/article.html?a=${o.slug}"><strong class="hand" style="font-size:19px">${Site.esc(o.title)}</strong><span class="small">${o.minutes} 分鐘</span></a>`).join('')}</div>
+    <p class="small" style="margin-top:28px">本文為心理教育內容，案例皆為虛構，未經專業審閱，不能取代諮商或治療。</p>`;
+}
+</script>
+</body>
+</html>

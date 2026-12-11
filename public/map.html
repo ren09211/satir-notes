@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工具地圖｜我的薩提爾筆記</title>
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<main class="wrap" style="padding-bottom:48px">
+  <h1>工具地圖</h1>
+  <p class="lead muted" style="max-width:680px">薩提爾的工具，由內而外排列：先看見自己，再練習表達，最後靠近別人。標示「即將推出」的工具會在下一階段開放。</p>
+
+  <h2 style="margin-top:36px">基礎：可以馬上練習</h2>
+  <div class="grid-sm" id="ready"></div>
+
+  <h2 style="margin-top:40px">應用：即將推出</h2>
+  <div class="grid-sm" id="soon"></div>
+
+  <h2 style="margin-top:40px">進階：需要受訓帶領者</h2>
+  <div class="card tint" style="box-shadow:none">
+    <p><b>家庭圖、家庭雕塑、部分舞會、家庭重塑</b>：這些方法會碰觸原生家庭與較深的經驗，需要在受過薩提爾訓練的帶領者陪伴下進行。本站只在文章中介紹概念，不提供自行操作的練習。</p>
+    <p style="margin:0">想深入學習，可以參考<a href="/about.html">關於本站與書目</a>中的閱讀路徑，或洽詢相關的專業訓練機構。</p>
+  </div>
+</main>
+<script src="/assets/app.js"></script>
+<script src="/assets/practices.js"></script>
+<script>
+Site.init('map');
+document.getElementById('ready').innerHTML = PRACTICE_ORDER.map((id) => {
+  const p = PRACTICES[id];
+  return `<a class="card-line tool-card" href="/practice/${id}">
+    <span class="tool-icon" style="background:${p.iconBg}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${p.iconStroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p.iconPath}</svg></span>
+    <strong>${p.name}</strong><span class="small">${p.tool}・${p.minutes} 分鐘</span><span style="font-size:15px">${Site.esc(p.why.goal)}</span></a>`;
+}).join('');
+document.getElementById('soon').innerHTML = FUTURE_TOOLS.map((t) => `
+  <div class="card-line tool-card soon" aria-disabled="true"><span class="pill pill-gray" style="align-self:flex-start">即將推出</span>
+  <strong>${Site.esc(t.name)}</strong><span style="font-size:15px">${Site.esc(t.desc)}</span></div>`).join('');
+</script>
+</body>
+</html>

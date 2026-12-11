@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>課堂模式｜我的薩提爾筆記</title>
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="/assets/app.js"></script>
+<script src="/assets/practices.js"></script>
+<script>
+const { esc, TRACKS } = Site;
+const app = document.getElementById('app');
+const qs = new URLSearchParams(location.search);
+const pid = qs.get('p');
+let track = TRACKS[qs.get('t')] ? qs.get('t') : (Site.track() || 'adult');
+
+if (!PRACTICES[pid]) {
+  // 選擇要投影的練習
+  Site.init('class');
+  const main = document.createElement('main');
+  main.className = 'wrap'; main.style.paddingBottom = '48px';
+  main.innerHTML = `<h1>課堂模式</h1>
+    <p class="muted" style="max-width:680px">給工作坊帶領者或老師投影用：大字、逐步顯示，用鍵盤左右鍵或空白鍵翻頁。課堂模式不需要登入，也不會存任何紀錄。</p>
+    <div class="track-switch" role="group" aria-label="選擇路徑" style="margin:18px 0 24px">${Object.values(TRACKS).map((t) => `<button class="chip" type="button" data-t="${t.id}" aria-pressed="${t.id === track}">${t.line}・${t.name}</button>`).join('')}</div>
+    <div class="grid-sm" id="pick"></div>`;
+  document.querySelector('.site-header').after(main);
+  const drawPick = () => {
+    document.getElementById('pick').innerHTML = PRACTICE_ORDER.map((id) => `<a class="card-line tool-card" href="/class.html?p=${id}&t=${track}"><strong>${PRACTICES[id].name}</strong><span class="small">${PRACTICES[id].tool}</span><span class="btn btn-ghost btn-sm" style="align-self:flex-start;margin-top:6px">開始投影</span></a>`).join('');
+    main.querySelectorAll('[data-t]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === track));
+  };
+  main.querySelectorAll('[data-t]').forEach((b) => b.addEventListener('click', () => { track = b.dataset.t; drawPick(); }));
+  drawPick();
+} else {
+  const P = PRACTICES[pid];
+  const T = P.tracks[track];
+  const t = TRACKS[track];
+  document.title = `課堂模式：${P.name}`;
+  const slides = [];
+  slides.push(`<p class="pill pill-sky" style="align-self:flex-start;font-size:18px">${esc(P.tool)}・約 ${P.minutes} 分鐘</p><h1>${esc(P.name)}</h1><p class="big muted">${esc(P.why.goal)}</p>`);
+  slides.push(`<div style="display:flex;gap:28px;align-items:center">${Site.avatar(track, 140)}<div><p style="font-size:22px;color:${t.text};margin:0">${t.line}・${t.name}・${t.role}</p><p class="big">${esc(T.story)}</p></div></div>`);
+  slides.push(`<h2 style="font-size:40px">大家想想看</h2><p class="big">如果你是${esc(t.name)}，這時心裡可能有什麼感覺？會想怎麼回應？</p>`);
+  const oldT = pid === 'posture' ? '四種壓力姿態' : '慣性版';
+  slides.push(`<h2 style="font-size:40px">${oldT}</h2>${T.demo.old.map((l) => `<div class="line old">${l.tag ? `<span class="tag">${esc(l.tag)}</span>` : ''}${esc(l.text)}</div>`).join('')}`);
+  T.demo.new.forEach((_, i) => {
+    slides.push(`<h2 style="font-size:40px">${pid === 'posture' ? '一致的回應' : '薩提爾版'}</h2>${T.demo.new.slice(0, i + 1).map((l, j) => `<div class="line new"${j < i ? ' style="opacity:.6;animation:none"' : ''}><span class="tag">${esc(l.tag)}</span>${esc(l.text)}${j === i && l.note ? `<p style="margin:6px 0 0;font-size:.7em;color:#557394">${esc(l.note)}</p>` : ''}</div>`).join('')}`);
+  });
+  if (pid === 'iceberg') P.layers.forEach((l) => slides.push(`<p class="pill pill-sky" style="align-self:flex-start;font-size:18px">冰山・${esc(l.name)}</p><p class="big">${esc(l.q)}</p><p style="font-size:24px" class="muted">${esc(l.hint)}</p>`));
+  if (pid === 'posture') slides.push(`<h2 style="font-size:40px">五種姿態，各忽略了誰？</h2><div class="grid">${Object.values(P.postures).map((p) => `<div class="card-line"><p class="hand" style="font-size:30px;margin:0">${p.name}</p><p style="font-size:20px;margin:0">${p.ignores}</p></div>`).join('')}</div>`);
+  if (pid === 'curious') slides.push(`<h2 style="font-size:40px">好奇的開頭句</h2><div class="chips">${P.starters.map((s) => `<span class="chip" style="font-size:26px;padding:12px 24px">${esc(s)}</span>`).join('')}</div>`);
+  if (pid === 'congruence') slides.push(`<h2 style="font-size:40px">一致性三格檢查</h2><div class="grid"><div class="card-line"><p class="hand" style="font-size:30px">我</p><p style="font-size:22px">我的感受？我在意什麼？</p></div><div class="card-line"><p class="hand" style="font-size:30px">你</p><p style="font-size:22px">對方的狀況？有沒有貼標籤？</p></div><div class="card-line"><p class="hand" style="font-size:30px">情境</p><p style="font-size:22px">時機對嗎？請求具體嗎？</p></div></div>`);
+  if (pid === 'weather') slides.push(`<h2 style="font-size:40px">你現在是什麼天氣？</h2><div class="chips">${P.weathers.map(([w, d]) => `<span class="chip" style="font-size:24px;padding:10px 20px">${w}・${d}</span>`).join('')}</div>`);
+  slides.push(`<h2 style="font-size:40px">為什麼要練這個？</h2><p class="big">${esc(P.why.belief)}</p><p style="font-size:26px">生活裡：${esc(P.why.daily)}</p>`);
+  slides.push(`<h1>謝謝大家</h1><p class="big muted">想自己再練一次，可以到「我的薩提爾筆記」網站登入保存紀錄。</p>`);
+
+  let i = 0;
+  app.innerHTML = `<div class="class-mode">
+    <div class="class-bar"><a href="/class.html" class="btn btn-ghost btn-sm">← 選其他練習</a><span class="small">${esc(P.name)}・${t.line}</span><button class="btn btn-ghost btn-sm" type="button" id="fs">全螢幕</button></div>
+    <section class="slide" id="slide" aria-live="polite"></section>
+    <div class="class-foot"><button class="btn btn-ghost" type="button" id="prev">← 上一頁</button><span id="count"></span><button class="btn btn-primary" type="button" id="next">下一頁 →</button></div></div>`;
+  const show = () => {
+    document.getElementById('slide').innerHTML = slides[i];
+    document.getElementById('count').textContent = `${i + 1} / ${slides.length}`;
+    document.getElementById('prev').disabled = i === 0;
+    document.getElementById('next').disabled = i === slides.length - 1;
+  };
+  document.getElementById('prev').addEventListener('click', () => { if (i > 0) { i--; show(); } });
+  document.getElementById('next').addEventListener('click', () => { if (i < slides.length - 1) { i++; show(); } });
+  document.getElementById('fs').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); });
+  document.addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); if (i < slides.length - 1) { i++; show(); } }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); if (i > 0) { i--; show(); } }
+  });
+  show();
+}
+</script>
+</body>
+</html>
