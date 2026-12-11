@@ -6,4 +6,4 @@ compatibility_date = "2026-11-01"
 binding = "DB"
 database_name = "satir-notes"
 # 執行 `npx wrangler d1 create satir-notes` 後，把得到的 database_id 貼在這裡
-database_id = "PASTE-YOUR-DATABASE-ID-HERE"
+database_id = "12af84ba-d0ab-49b8-a327-9ca9b446fee6"
